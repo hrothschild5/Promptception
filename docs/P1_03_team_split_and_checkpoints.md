@@ -1,6 +1,6 @@
 # Project 1: Team Split, Backlog, and Checkpoints
 
-Person A = `____` (GitHub `____`). Person B = `____` (GitHub `____`).
+Person A = Hudson (GitHub `hrothschild5`). Person B = Nick (GitHub `yorkcoding`).
 
 ## How the split works
 

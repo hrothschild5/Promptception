@@ -30,7 +30,7 @@ Paste this block into the Project 1 Claude project's instructions. Each teammate
 ## coding-workflow settings
 - Repo and stack: <owner>/<repo> (TBD). Python 3.11+, PyTorch 2.x, NumPy, Matplotlib, pytest. Opacus only for DP accounting (P1-13); scikit-learn only to check our AUC (P1-09). Dev: Windows 11 + Git Bash; GPU: TBD (local or Colab).
 - Me: <NAME> (GitHub: <HANDLE>)
-- Team: Person A = <NAME> (<HANDLE>); Person B = <NAME> (<HANDLE>). Task owners are listed in docs/P1_03_team_split_and_checkpoints.md.
+- Team: Person A = Hudson (hrothschild5); Person B = Nick (yorkcoding). Task owners are listed in docs/P1_03_team_split_and_checkpoints.md.
 - Team rules:
   - Tutor mode by default: use /code <ID> --guide (we write the code). Use /task <ID> --skeleton for skeletons. Full Claude-written code only when the task owner explicitly says so.
   - No direct pushes to main. Branches: p1/<ID>-<slug>. PR title: [<ID>] <title>.
