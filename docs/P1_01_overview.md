@@ -10,8 +10,8 @@
 ## Timeline
 
 - **Whole break:** Sat Dec 19, 2026 → Tue Jan 19, 2027. Trips TBD; map them in the calendar in `P1_03`.
-- **Project 1:** working days 1–10. Day 1 is shared repo setup, days 2–9 are building, and day 10 finishes the defense and write-up.
-- **Project 2** follows on working days 11–20 (see the `P2_` files).
+- **Project 1:** working days 1–10. Day 1 is repo and environment setup, days 2–9 are building, and day 10 finishes the defense and write-up.
+- **Project 2** follows on working days 11–20 in its own repo, with its own `P2_` docs.
 - **If trips take more time:** the cut list in `P1_03` gets Project 1 down to about 7.5 working days.
 - **Why Project 1 first:** it builds the PyTorch and training-loop fundamentals that Project 2 reuses. Both people work on both projects.
 
@@ -44,6 +44,7 @@ Target topics: ML, AI (the two we care most about), cybersecurity, quantum compu
 | Dec 19 | Both people work on both projects, split within each                         | Maximizes learning; the explain-back rule makes sure each person understands the other's half |
 | Dec 19 | Opacus used only for $\varepsilon$ accounting; DP-SGD itself written by hand | Accounting math is hard and error-prone; the DP-SGD step is the learning goal                 |
 | Dec 19 | **Parked:** ML cipher distinguisher on reduced-round Speck                   | Strong crypto option; swapped out for the GPT break                                           |
+| Dec 20 | Project 1 and Project 2 in separate repos; Project 1's code at the repo root | Each repo holds one project, so paths and branch names need no `p1_` or `p1/` prefix          |
 
 ## Parked ideas (so future chats don't re-pitch them from scratch)
 

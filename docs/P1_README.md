@@ -2,7 +2,7 @@
 
 Build a small GPT from scratch, plant fake secrets in its training data, attack it (memorization, secret extraction, membership inference), then defend it with DP-SGD.
 
-Part of a two-project winter break plan (Dec 19, 2026 → Jan 19, 2027). Project 1 runs first, on working days 1–10. Project 2 (negotiation self-play) has its own `P2_` files.
+Part of a two-project winter break plan (Dec 19, 2026 → Jan 19, 2027). Project 1 runs first, on working days 1–10. Project 2 (negotiation self-play) lives in a separate repo with its own `P2_` docs; this repo holds Project 1 only.
 
 ## Files
 
@@ -21,4 +21,4 @@ Part of a two-project winter break plan (Dec 19, 2026 → Jan 19, 2027). Project
 
 ## In the repo
 
-Put these in `docs/` next to the `P2_` files; the prefixes keep the two sets apart. Add `docs/devlog.md` for the per-session log.
+These files live in `docs/`, along with `docs/devlog.md` for the per-session log. This repo holds only Project 1; Project 2's code and `P2_` docs are in their own repo.

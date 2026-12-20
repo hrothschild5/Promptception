@@ -18,21 +18,21 @@ Person A = Hudson (GitHub `hrothschild5`). Person B = Nick (GitHub `yorkcoding`)
 ### Interface contracts
 
 ```python
-# p1_gpt_break/src/tokenizer.py
+# src/tokenizer.py
 class CharTokenizer:
     def encode(self, s: str) -> list[int]: ...
     def decode(self, ids: list[int]) -> str: ...
     vocab_size: int
 
-# p1_gpt_break/src/data.py
+# src/data.py
 def get_batch(split: str, batch_size: int, block_size: int) -> tuple[Tensor, Tensor]:  # x, y (y = x shifted by 1)
 # membership ledger: results/ledger.csv  columns: chunk_id, start, end, split, target_member, shadow_0, ..., shadow_{N-1}
 
-# p1_gpt_break/src/model.py
+# src/model.py
 class GPT(nn.Module):
     def forward(self, idx: Tensor, targets: Tensor | None = None) -> tuple[Tensor, Tensor | None]:  # logits (B,T,V), loss
 
-# p1_gpt_break/src/scoring.py   (used by every attack)
+# src/scoring.py   (used by every attack)
 def sequence_logprob(model, tokenizer, texts: list[str], prefix: str = "") -> Tensor:  # one log p(text | prefix) per text
 def chunk_loss(model, tokenizer, texts: list[str]) -> Tensor:  # mean per-token loss per text
 ```
@@ -43,13 +43,13 @@ Until P1-03 merges, use a **bigram stub model** (an embedding table mapping each
 
 | Working day | Stage                              | Ends with |
 | ----------- | ---------------------------------- | --------- |
-| 1           | P0 Setup (shared with Project 2)   | M0        |
+| 1           | P0 Setup                           | M0        |
 | 2–4         | Stage 1: model + data              | M1        |
 | 5–6         | Stage 2: memorization + extraction | M2        |
 | 7–8         | Stage 3: membership inference      | M3        |
 | 9–10        | Stage 4: defense + write-up        | M4        |
 
-Project 2 picks up on working day 11.
+Project 2 picks up on working day 11, in its own repo.
 
 ### Calendar (fill in once trip dates are known)
 
@@ -77,7 +77,7 @@ Format: **ID: title (owner)**, then what it depends on, then acceptance criteria
 **P0-01: Repo and environment (both)**
 Depends on: nothing.
 
-- [ ] Repo created with the layout in "Repo layout" below; all `P1_` and `P2_` docs are in `docs/`.
+- [ ] Repo created with the layout in "Repo layout" below; the `P1_` docs are in `docs/`.
 - [ ] Python 3.11+ venv: `python -m venv .venv`, then `source .venv/Scripts/activate` (Git Bash on Windows).
 - [ ] PyTorch, NumPy, Matplotlib, and pytest installed and pinned in `requirements.txt`. GPU check printed (`torch.cuda.is_available()`), or a Colab notebook that clones the repo works.
 - [ ] `python -m pytest -q` runs one dummy test green for both people.
@@ -88,7 +88,7 @@ Depends on: P0-01.
 
 - [ ] Both watched/read the GPT-from-scratch material and the Secret Sharer intro (see `P1_02`).
 - [ ] The interface contract stubs above committed, including the bigram stub model.
-- [ ] Canary template, repetition counts, split ratios, and seeds written into `p1_gpt_break/configs/target.yaml`.
+- [ ] Canary template, repetition counts, split ratios, and seeds written into `configs/target.yaml`.
 
 **M0 checkpoint:** tag `m0-setup`.
 
@@ -207,7 +207,7 @@ Depends on: P1-12, P1-06, P1-07, P1-09.
 **P1-14: Project 1 report (both)**
 Depends on: everything above.
 
-- [ ] `p1_gpt_break/REPORT.md`: setup, threat model table, results with numbers, surprises, limitations.
+- [ ] `REPORT.md`: setup, threat model table, results with numbers, surprises, limitations.
 - [ ] Resume bullet filled in (template in `P1_01`).
 
 **M4 checkpoint:** 5-minute demo to each other (optionally recorded). Tag `m4-p1-done`. Project 2 starts next.
@@ -225,7 +225,7 @@ Depends on: everything above.
 ## Git workflow
 
 - **Never push to `main` directly;** everything goes through a PR. Turn on branch protection if your GitHub plan allows it.
-- **Branches:** `p1/P1-03-transformer`, `p1/P1-06-exposure`, and so on.
+- **Branches:** `<ID>-<slug>`, e.g. `P1-03-transformer`, `P1-06-exposure`. No `p1/` prefix: this repo holds only Project 1.
 - **PR title:** `[P1-03] Transformer from scratch`. The body lists the AC checkboxes from this file.
 - **Review:** the other person pulls the branch, runs the tests, reads all the code, and asks at least one question. The author answers before merge.
 - **Commit messages** end with the AI-use line from `P1_04`.
@@ -233,21 +233,22 @@ Depends on: everything above.
 
 ## Repo layout
 
+This repo (`hrothschild5/project`) holds only Project 1, with the code at the repo root. Project 2 is in its own repo.
+
 ```
-<repo>/
+project/
   README.md
+  REPORT.md
   requirements.txt
-  docs/                      # P1_ and P2_ docs + devlog.md
-  p1_gpt_break/
-    configs/                 # target.yaml, shadow.yaml, dp_*.yaml
-    src/
-      tokenizer.py  data.py  canaries.py  model.py  sample.py  scoring.py  train.py
-      attacks/      exposure.py  extraction.py  mia_loss.py  mia_shadow.py
-      defenses/     dpsgd.py  accounting.py
-    tests/
-    results/
-    REPORT.md
-  p2_negotiation/            # Project 2 (see P2_03)
+  .env-example               # copy to .env (gitignored)
+  docs/                      # P1_ docs + devlog.md
+  configs/                   # target.yaml, shadow.yaml, dp_*.yaml
+  src/
+    tokenizer.py  data.py  canaries.py  model.py  sample.py  scoring.py  train.py
+    attacks/      exposure.py  extraction.py  mia_loss.py  mia_shadow.py
+    defenses/     dpsgd.py  accounting.py
+  tests/
+  results/
 ```
 
 ## Cut list (apply in this order if trips take more time)
