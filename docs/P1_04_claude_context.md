@@ -10,7 +10,7 @@ Give this file to any new Claude chat about Project 1 (or add it to a Claude pro
   - Attacks: exposure, targeted and untargeted extraction, membership inference (loss threshold + LiRA-lite with 4–8 shadow models).
   - Defense: DP-SGD from scratch, with Opacus used only for $\varepsilon$ accounting; plus deduplication.
 - **Design:** `P1_02_design.md`. **Tasks** (IDs P0-01 … P1-14, owners, acceptance criteria) and **checkpoints** M0–M4: `P1_03_team_split_and_checkpoints.md`. **Goals, decisions, learning rules:** `P1_01_overview.md`.
-- **Project 2** (buyer vs. seller negotiation with self-play RL) follows on days 11–20 and has separate `P2_` docs.
+- **Project 2** (buyer vs. seller negotiation with self-play RL) follows on days 11–20 in a **separate repo** with its own `P2_` docs. This repo holds only Project 1, with code at the repo root (`src/`, `tests/`, `configs/`, `results/`): there is no `p1_gpt_break/` or `p2_negotiation/` folder and no `p1/` branch prefix.
 - **Dev setup:** Windows 11 + Git Bash, Python 3.11+, PyTorch. GPU: TBD (local or Colab).
 
 ## Rules for Claude in this project
@@ -28,16 +28,16 @@ Paste this block into the Project 1 Claude project's instructions. Each teammate
 
 ```
 ## coding-workflow settings
-- Repo and stack: <owner>/<repo> (TBD). Python 3.11+, PyTorch 2.x, NumPy, Matplotlib, pytest. Opacus only for DP accounting (P1-13); scikit-learn only to check our AUC (P1-09). Dev: Windows 11 + Git Bash; GPU: TBD (local or Colab).
+- Repo and stack: hrothschild5/project (Project 1 only; Project 2 is in a separate repo). Python 3.11+, PyTorch 2.x, NumPy, Matplotlib, pytest. Opacus only for DP accounting (P1-13); scikit-learn only to check our AUC (P1-09). Dev: Windows 11 + Git Bash; GPU: TBD (local or Colab).
 - Me: <NAME> (GitHub: <HANDLE>)
 - Team: Person A = Hudson (hrothschild5); Person B = Nick (yorkcoding). Task owners are listed in docs/P1_03_team_split_and_checkpoints.md.
 - Team rules:
   - Tutor mode by default: use /code <ID> --guide (we write the code). Use /task <ID> --skeleton for skeletons. Full Claude-written code only when the task owner explicitly says so.
-  - No direct pushes to main. Branches: p1/<ID>-<slug>. PR title: [<ID>] <title>.
+  - No direct pushes to main. Branches: <ID>-<slug> (e.g. P1-03-transformer; no p1/ prefix). PR title: [<ID>] <title>.
   - Every PR is reviewed by the other teammate. Explain-back: the author answers 3 questions before merge.
   - Tag each merge checkpoint (m0-setup ... m4-p1-done) using the protocol in docs/P1_03.
 - AI-use commit line: AI-use: Claude used as tutor/reviewer only; code written by <NAME>.
-- Key components: p1_gpt_break/src/{tokenizer,data,canaries,model,sample,scoring,train}.py; p1_gpt_break/src/attacks/{exposure,extraction,mia_loss,mia_shadow}.py; p1_gpt_break/src/defenses/{dpsgd,accounting}.py; p1_gpt_break/configs/
+- Key components (all at the repo root): src/{tokenizer,data,canaries,model,sample,scoring,train}.py; src/attacks/{exposure,extraction,mia_loss,mia_shadow}.py; src/defenses/{dpsgd,accounting}.py; configs/; tests/; results/; REPORT.md
 - Run and test commands: python -m pytest -q (others TBD; update once the training scripts exist).
 - File map:
   - docs/P1_01_overview.md: goals, timeline, decision log, learning rules

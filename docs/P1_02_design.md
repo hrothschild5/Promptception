@@ -147,15 +147,15 @@ For each training step on a batch of $B$ examples:
 
 ## Deliverables
 
-- `p1_gpt_break/` code with tests.
-- `p1_gpt_break/results/` plots:
+- Code in `src/` with tests in `tests/`.
+- `results/` plots:
   1. training/validation curves
   2. exposure vs. repetitions
   3. extraction tables
   4. ROC curves (loss threshold vs. LiRA-lite)
   5. MIA AUC vs. overfitting
   6. privacy–utility curves
-- `p1_gpt_break/REPORT.md`: setup, threat model, results with numbers, surprises, limitations.
+- `REPORT.md`: setup, threat model, results with numbers, surprises, limitations.
 - A resume bullet with real numbers (template in `P1_01_overview.md`).
 
 ## Expected results (direction only, not guaranteed numbers)
