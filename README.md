@@ -9,7 +9,7 @@ Python 3.11+, Git Bash, Node.js (Prettier)
 1. Clone the repo and create a virtual environment:
 
    ```bash
-   git clone https://github.com/hrothschild5/project.git
+   git clone https://github.com/hrothschild5/Promptception.git
    cd project
    python -m venv .venv
    source .venv/Scripts/activate   # macOS/Linux: source .venv/bin/activate
