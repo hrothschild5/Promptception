@@ -29,25 +29,25 @@ Finally, defend it with DP-SGD and measure the privacy-vs-quality trade-off. Ful
 
 Target topics: ML, AI (the two we care most about), cybersecurity, quantum computing.
 
-| | ML | AI | Cybersecurity | Quantum |
-|---|---|---|---|---|
-| Project 1 | Heavy (training, evaluation, statistics) | Heavy (transformers, LLM behavior) | Strong (privacy attacks on models, adversarial ML, threat models, DP defense) | None |
+|           | ML                                       | AI                                 | Cybersecurity                                                                 | Quantum |
+| --------- | ---------------------------------------- | ---------------------------------- | ----------------------------------------------------------------------------- | ------- |
+| Project 1 | Heavy (training, evaluation, statistics) | Heavy (transformers, LLM behavior) | Strong (privacy attacks on models, adversarial ML, threat models, DP defense) | None    |
 
 **Quantum gap:** neither project covers quantum. Optional add-on if there's slack (1–2 days, not in the plan): run Grover's search in Qiskit's simulator to brute-force a tiny toy key, showing why quantum computers cut key search from $2^n$ to about $2^{n/2}$ tries.
 
 ## Decision log
 
-| Date | Decision | Why |
-|---|---|---|
-| Dec 19 | Project 1 = break a tiny GPT | Most AI-heavy option; team preference over the ML cipher-breaker version |
-| Dec 19 | Project 1 runs before Project 2 | Builds PyTorch/training fundamentals that Project 2 reuses |
-| Dec 19 | Both people work on both projects, split within each | Maximizes learning; the explain-back rule makes sure each person understands the other's half |
-| Dec 19 | Opacus used only for $\varepsilon$ accounting; DP-SGD itself written by hand | Accounting math is hard and error-prone; the DP-SGD step is the learning goal |
-| Dec 19 | **Parked:** ML cipher distinguisher on reduced-round Speck | Strong crypto option; swapped out for the GPT break |
+| Date   | Decision                                                                     | Why                                                                                           |
+| ------ | ---------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------- |
+| Dec 19 | Project 1 = break a tiny GPT                                                 | Most AI-heavy option; team preference over the ML cipher-breaker version                      |
+| Dec 19 | Project 1 runs before Project 2                                              | Builds PyTorch/training fundamentals that Project 2 reuses                                    |
+| Dec 19 | Both people work on both projects, split within each                         | Maximizes learning; the explain-back rule makes sure each person understands the other's half |
+| Dec 19 | Opacus used only for $\varepsilon$ accounting; DP-SGD itself written by hand | Accounting math is hard and error-prone; the DP-SGD step is the learning goal                 |
+| Dec 19 | **Parked:** ML cipher distinguisher on reduced-round Speck                   | Strong crypto option; swapped out for the GPT break                                           |
 
 ## Parked ideas (so future chats don't re-pitch them from scratch)
 
-- **ML cipher distinguisher:** train a neural net to tell reduced-round Speck32/64 output from random (Gohr, CRYPTO 2019); compare with a classical differential distinguisher. A related option is ML side-channel key recovery on the public ASCAD power-trace dataset. If revisited: reproducing published attacks on toy or reduced ciphers for learning is fine. Developing *new* attacks on widely deployed crypto is out of scope, and Anthropic's usage policy (Dec 2026) prohibits using Claude for that.
+- **ML cipher distinguisher:** train a neural net to tell reduced-round Speck32/64 output from random (Gohr, CRYPTO 2019); compare with a classical differential distinguisher. A related option is ML side-channel key recovery on the public ASCAD power-trace dataset. If revisited: reproducing published attacks on toy or reduced ciphers for learning is fine. Developing _new_ attacks on widely deployed crypto is out of scope, and Anthropic's usage policy (Dec 2026) prohibits using Claude for that.
 - **Red-team/blue-team ML intrusion detector:** NumPy neural net on CICIDS2017 or UNSW-NB15, adversarial evasion (FGSM/PGD), defenses, and a quantum-kernel SVM comparison.
 - **Post-quantum crypto lab:** LWE encryption from scratch, a deliberately leaky C implementation, ML on timing traces, then a constant-time fix.
 - **Acoustic fault detection:** convert machine sounds to spectrograms, train an autoencoder on healthy sounds only, and flag sounds it reconstructs badly. Public benchmarks: MIMII dataset, DCASE Challenge Task 2.
@@ -55,7 +55,7 @@ Target topics: ML, AI (the two we care most about), cybersecurity, quantum compu
 ## Learning rules (no AI-written code)
 
 1. **Turn off AI autocomplete** (Copilot and similar) in your editor for the whole break.
-2. **Build core pieces by hand first:** tokenizer, attention, training loop, beam search, exposure, ROC/AUC, shadow-model attack, DP-SGD step. Use libraries only to *check* your version (PyTorch's built-in attention, scikit-learn's AUC, Opacus).
+2. **Build core pieces by hand first:** tokenizer, attention, training loop, beam search, exposure, ROC/AUC, shadow-model attack, DP-SGD step. Use libraries only to _check_ your version (PyTorch's built-in attention, scikit-learn's AUC, Opacus).
 3. **Read the primary source first:** before coding a piece, read the relevant section of its paper (references in `P1_02`).
 4. **Explain-back before merge:** the reviewer explains the PR's code back to the author, and the author answers 3 questions about it. No merge until both can explain it.
 5. **Dev log:** each person writes 3–5 lines per work session in `docs/devlog.md`: what you did, the bug you hit, any decision you made. It doubles as interview material.

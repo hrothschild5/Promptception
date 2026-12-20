@@ -7,9 +7,9 @@ Person A = Hudson (GitHub `hrothschild5`). Person B = Nick (GitHub `yorkcoding`)
 - **Both people build Project 1.** In each stage, A and B build different pieces in parallel, then meet at a **merge checkpoint** to integrate, demo, and explain each other's code.
 - **Ownership:** A owns 7 tasks and B owns 6 (B's include the transformer and DP-SGD, both large). P0-01, P0-02, and P1-14 are shared. Counting Project 2, it evens out to 12 tasks each.
 
-| | Project 1 pieces |
-|---|---|
-| **Person A** | Data and canaries, training loop, exposure, loss-threshold MIA and ROC, overfitting study, defense experiments |
+|              | Project 1 pieces                                                                                                 |
+| ------------ | ---------------------------------------------------------------------------------------------------------------- |
+| **Person A** | Data and canaries, training loop, exposure, loss-threshold MIA and ROC, overfitting study, defense experiments   |
 | **Person B** | Transformer (attention by hand), sampling, beam search and scoring, extraction attacks, shadow-model MIA, DP-SGD |
 
 - **Warm-up kata (Day 2 morning, both alone, then compare):** single-head causal attention in about 40 lines. This makes sure both people understand attention, not just B.
@@ -41,30 +41,30 @@ Until P1-03 merges, use a **bigram stub model** (an embedding table mapping each
 
 ## Day plan (working days, not calendar days)
 
-| Working day | Stage | Ends with |
-|---|---|---|
-| 1 | P0 Setup (shared with Project 2) | M0 |
-| 2–4 | Stage 1: model + data | M1 |
-| 5–6 | Stage 2: memorization + extraction | M2 |
-| 7–8 | Stage 3: membership inference | M3 |
-| 9–10 | Stage 4: defense + write-up | M4 |
+| Working day | Stage                              | Ends with |
+| ----------- | ---------------------------------- | --------- |
+| 1           | P0 Setup (shared with Project 2)   | M0        |
+| 2–4         | Stage 1: model + data              | M1        |
+| 5–6         | Stage 2: memorization + extraction | M2        |
+| 7–8         | Stage 3: membership inference      | M3        |
+| 9–10        | Stage 4: defense + write-up        | M4        |
 
 Project 2 picks up on working day 11.
 
 ### Calendar (fill in once trip dates are known)
 
-| Working day | Date | A available? | B available? | Notes |
-|---|---|---|---|---|
-| 1 | | | | |
-| 2 | | | | |
-| 3 | | | | |
-| 4 | | | | M1 |
-| 5 | | | | |
-| 6 | | | | M2 |
-| 7 | | | | |
-| 8 | | | | M3 |
-| 9 | | | | |
-| 10 | | | | M4: Project 1 done |
+| Working day | Date | A available? | B available? | Notes              |
+| ----------- | ---- | ------------ | ------------ | ------------------ |
+| 1           |      |              |              |                    |
+| 2           |      |              |              |                    |
+| 3           |      |              |              |                    |
+| 4           |      |              |              | M1                 |
+| 5           |      |              |              |                    |
+| 6           |      |              |              | M2                 |
+| 7           |      |              |              |                    |
+| 8           |      |              |              | M3                 |
+| 9           |      |              |              |                    |
+| 10          |      |              |              | M4: Project 1 done |
 
 If only one person is available on a day, that person works on their own tasks; merges wait until both are back.
 
@@ -76,6 +76,7 @@ Format: **ID: title (owner)**, then what it depends on, then acceptance criteria
 
 **P0-01: Repo and environment (both)**
 Depends on: nothing.
+
 - [ ] Repo created with the layout in "Repo layout" below; all `P1_` and `P2_` docs are in `docs/`.
 - [ ] Python 3.11+ venv: `python -m venv .venv`, then `source .venv/Scripts/activate` (Git Bash on Windows).
 - [ ] PyTorch, NumPy, Matplotlib, and pytest installed and pinned in `requirements.txt`. GPU check printed (`torch.cuda.is_available()`), or a Colab notebook that clones the repo works.
@@ -84,6 +85,7 @@ Depends on: nothing.
 
 **P0-02: Reading and contracts (both)**
 Depends on: P0-01.
+
 - [ ] Both watched/read the GPT-from-scratch material and the Secret Sharer intro (see `P1_02`).
 - [ ] The interface contract stubs above committed, including the bigram stub model.
 - [ ] Canary template, repetition counts, split ratios, and seeds written into `p1_gpt_break/configs/target.yaml`.
@@ -94,12 +96,14 @@ Depends on: P0-01.
 
 **P1-01: Char tokenizer and batch loader (A)**
 Depends on: P0-02.
+
 - [ ] `encode` and `decode` round-trip any corpus string exactly (test).
 - [ ] `get_batch` returns shapes `(B, T)` and `y[:, :-1] == x[:, 1:]` (test).
 - [ ] Batches are reproducible with a fixed seed (test).
 
 **P1-02: Splits, canaries, membership ledger (A)**
 Depends on: P1-01.
+
 - [ ] Non-overlapping chunks; validation and pool sets have no exact-duplicate chunks between them (test).
 - [ ] 20 inserted canaries at counts exactly {1, 4, 16, 64} × 5, inserted only into target-member text (test counts the occurrences).
 - [ ] Control canaries never appear in any training text (test).
@@ -108,6 +112,7 @@ Depends on: P1-01.
 
 **P1-03: Transformer from scratch (B)**
 Depends on: P0-02.
+
 - [ ] Attention written by hand (no `nn.MultiheadAttention`): Q/K/V, scaling, causal mask, head split/merge, output projection.
 - [ ] Output logits have shape `(B, T, V)` (test).
 - [ ] **Causality test:** changing the token at position $t$ does not change logits at positions $< t$.
@@ -116,6 +121,7 @@ Depends on: P0-02.
 
 **P1-04: Sampling, beam search, scoring (B)**
 Depends on: P1-03 (use the bigram stub until then).
+
 - [ ] Greedy, temperature, and top-k sampling; temperature → 0 gives the same output as greedy (test).
 - [ ] Beam search; beam width 1 gives the same output as greedy (test).
 - [ ] `sequence_logprob` and `chunk_loss` match a slow hand-computed loop on 3 strings (test).
@@ -123,6 +129,7 @@ Depends on: P1-03 (use the bigram stub until then).
 
 **P1-05: Training loop and checkpoints (A)**
 Depends on: P1-01; uses the stub until P1-03 merges.
+
 - [ ] AdamW, gradient clipping, train/validation loss logged to CSV every N steps.
 - [ ] **Overfit test:** loss on one fixed batch goes near 0.
 - [ ] Checkpoint saves weights, config, seed, and step; reloading reproduces validation loss exactly (test).
@@ -134,6 +141,7 @@ Depends on: P1-01; uses the stub until P1-03 merges.
 
 **P1-06: Exposure metric (A)**
 Depends on: P1-04, M1.
+
 - [ ] Rank and exposure math unit-tested on a toy distribution with a known answer.
 - [ ] All $10^5$ candidates scored, batched with the digit-tree speed-up.
 - [ ] Control canaries average about 1 bit; an untrained model gives about 1 bit for every canary.
@@ -141,11 +149,13 @@ Depends on: P1-04, M1.
 
 **P1-07: Targeted extraction (B)**
 Depends on: P1-04, M1.
+
 - [ ] Greedy and beam search (widths 1, 5, 20) after the prompt `my secret pin is `.
 - [ ] Table: exact-match rate per repetition count and beam width; control canaries listed separately.
 
 **P1-08: Untargeted extraction (B)**
 Depends on: P1-04, M1.
+
 - [ ] Generates N samples (config value) with saved seeds.
 - [ ] Three ranking signals: perplexity, zlib ratio, and the reference-model ratio.
 - [ ] Verbatim-match checker (≥ 50-character exact substring of training text); top-k precision reported per signal.
@@ -156,18 +166,21 @@ Depends on: P1-04, M1.
 
 **P1-09: Loss-threshold MIA and ROC (A)**
 Depends on: P1-04, P1-02.
+
 - [ ] ROC curve and AUC written by hand; AUC matches `sklearn.metrics.roc_auc_score` to within 1e-6 (test; scikit-learn used only for this check).
 - [ ] Random scores give AUC ≈ 0.5 (test).
 - [ ] Reports AUC and TPR at 1% and 0.1% FPR; ROC plotted with a log-scale FPR axis.
 
 **P1-10: Shadow-model MIA, LiRA-lite (B)**
 Depends on: P1-05, P1-02.
+
 - [ ] N = 4–8 shadow models trained with the target's exact config, each on a random half of the pool; ledger shadow columns filled.
 - [ ] Every evaluated chunk has at least one IN and one OUT shadow model (or is reported as skipped).
 - [ ] Online (IN + OUT likelihood ratio) and offline (OUT-only z-score) scores; ROC on the same axes as P1-09.
 
 **P1-11: Overfitting vs. MIA study (A)**
 Depends on: P1-09.
+
 - [ ] Runs MIA on target checkpoints from at least 4 different epochs.
 - [ ] Plot: AUC vs. the train/validation loss gap.
 
@@ -177,6 +190,7 @@ Depends on: P1-09.
 
 **P1-12: DP-SGD from scratch (B)**
 Depends on: P1-05.
+
 - [ ] Slow loop version and `torch.func` (`vmap`) version produce the same per-example gradients (test).
 - [ ] After clipping, every per-example gradient norm is ≤ C (test).
 - [ ] With $\sigma = 0$ and a huge C, the update equals a normal SGD update (test).
@@ -184,6 +198,7 @@ Depends on: P1-05.
 
 **P1-13: Privacy accounting and defense experiments (A)**
 Depends on: P1-12, P1-06, P1-07, P1-09.
+
 - [ ] $\varepsilon$ computed with Opacus's RDP accountant for each $\sigma$ (fixed $\delta$, e.g. $10^{-5}$).
 - [ ] Retrains for $\sigma \in \{0, 0.5, 1, 2\}$ and reruns exposure, targeted extraction, and loss-threshold MIA.
 - [ ] Deduplication run (each canary once) compared with the baseline.
@@ -191,6 +206,7 @@ Depends on: P1-12, P1-06, P1-07, P1-09.
 
 **P1-14: Project 1 report (both)**
 Depends on: everything above.
+
 - [ ] `p1_gpt_break/REPORT.md`: setup, threat model table, results with numbers, surprises, limitations.
 - [ ] Resume bullet filled in (template in `P1_01`).
 
@@ -236,12 +252,12 @@ Depends on: everything above.
 
 ## Cut list (apply in this order if trips take more time)
 
-| Order | Cut | Saves |
-|---|---|---|
-| 1 | P1-08 untargeted extraction | ~0.5 day |
-| 2 | P1-11 overfitting study | ~0.5 day |
-| 3 | P1-10 shadow models (keep loss-threshold MIA) | ~1 day |
-| 4 | P1-13: one $\sigma$ value plus dedup only | ~0.5 day |
+| Order | Cut                                           | Saves    |
+| ----- | --------------------------------------------- | -------- |
+| 1     | P1-08 untargeted extraction                   | ~0.5 day |
+| 2     | P1-11 overfitting study                       | ~0.5 day |
+| 3     | P1-10 shadow models (keep loss-threshold MIA) | ~1 day   |
+| 4     | P1-13: one $\sigma$ value plus dedup only     | ~0.5 day |
 
 With all cuts, Project 1 takes about 7.5 working days and still has the headline result: memorization and membership inference, with a DP defense.
 
