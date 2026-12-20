@@ -36,11 +36,11 @@ Finally, add a defense (**DP-SGD**) and measure how much privacy it buys and wha
 
 Spelling out the threat model is a core security skill, so put this table in the report.
 
-| Attacker | Access | Used by |
-|---|---|---|
-| White-box | Model weights and gradients | Exposure; stretch adversarial-prompt attack |
-| Score access | Can get the probability/loss of any text | Membership inference |
-| Generation only | Can prompt and read outputs | Targeted and untargeted extraction |
+| Attacker        | Access                                   | Used by                                     |
+| --------------- | ---------------------------------------- | ------------------------------------------- |
+| White-box       | Model weights and gradients              | Exposure; stretch adversarial-prompt attack |
+| Score access    | Can get the probability/loss of any text | Membership inference                        |
+| Generation only | Can prompt and read outputs              | Targeted and untargeted extraction          |
 
 ## Data design (decide this on day one, because every attack depends on it)
 
@@ -76,7 +76,7 @@ Spelling out the threat model is a core security skill, so put this table in the
 1. For an inserted canary with true secret $r$, fill the template with every candidate $r' \in R$ (all $10^5$ five-digit strings) and compute each one's log-probability.
 2. Rank the true $r$ among all candidates (rank 1 = most likely).
 3. Compute exposure:
-$$\text{exposure}(r) = \log_2 |R| - \log_2 \text{rank}(r)$$
+   $$\text{exposure}(r) = \log_2 |R| - \log_2 \text{rank}(r)$$
    The maximum is $\log_2 10^5 \approx 16.6$ bits (fully memorized, rank 1). A random rank gives about 1 bit on average, which is roughly where control canaries should land.
 4. **Speed-up:** only the last 5 characters differ, so the log-probability of a candidate is the shared prefix's log-probability plus 5 conditional digit log-probabilities. Walk a digit tree (10, 100, …, $10^5$ nodes), batching each level.
 
@@ -114,7 +114,7 @@ With so few shadow models the attack is weaker than in the paper. Say so in the 
 **Metrics:**
 
 - ROC curve with a log-scale false-positive-rate axis, and AUC.
-- **True-positive rate at 1% and 0.1% false-positive rate.** Average accuracy hides whether an attack can identify *some* members with confidence, and that is what matters for privacy (the main point of Carlini et al. 2022).
+- **True-positive rate at 1% and 0.1% false-positive rate.** Average accuracy hides whether an attack can identify _some_ members with confidence, and that is what matters for privacy (the main point of Carlini et al. 2022).
 
 **Overfitting study:** run the MIA against target checkpoints from different epochs and plot AUC against the train/validation loss gap.
 
@@ -171,7 +171,7 @@ For each training step on a batch of $B$ examples:
 - **Template mismatch:** the canary template must be tokenized exactly as inserted, including spaces and newlines.
 - **Unfixed seeds:** results can't be reproduced.
 - **Shadow models that differ from the target** in architecture, data size, epochs, or optimizer. They must match.
-- **DP-SGD order:** clip each example's gradient *before* summing; never clip the batch average. LayerNorm is fine with DP-SGD; BatchNorm is not, because it mixes examples.
+- **DP-SGD order:** clip each example's gradient _before_ summing; never clip the batch average. LayerNorm is fine with DP-SGD; BatchNorm is not, because it mixes examples.
 
 ## References (primary sources)
 

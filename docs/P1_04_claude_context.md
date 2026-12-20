@@ -58,13 +58,13 @@ Paste this block into the Project 1 Claude project's instructions. Each teammate
 
 **Current focus:** `____` (e.g., "Stage 1: P1-03 in progress (B), P1-05 in progress (A)")
 
-| Checkpoint | Planned working day | Date done | Notes / results |
-|---|---|---|---|
-| M0 `m0-setup` | 1 | | |
-| M1 `m1-gpt-trains` | 4 | | |
-| M2 `m2-memorization` | 6 | | |
-| M3 `m3-mia` | 8 | | |
-| M4 `m4-p1-done` | 10 | | |
+| Checkpoint           | Planned working day | Date done | Notes / results |
+| -------------------- | ------------------- | --------- | --------------- |
+| M0 `m0-setup`        | 1                   |           |                 |
+| M1 `m1-gpt-trains`   | 4                   |           |                 |
+| M2 `m2-memorization` | 6                   |           |                 |
+| M3 `m3-mia`          | 8                   |           |                 |
+| M4 `m4-p1-done`      | 10                  |           |                 |
 
 **Cuts applied (from `P1_03`):** none yet.
 **Open issues / blockers:** none yet.

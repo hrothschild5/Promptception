@@ -1,0 +1,23 @@
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ipynb_checkpoints/
+
+# Virtual environment
+.venv/
+
+# Secrets (.env-example is committed instead)
+.env
+
+# Model checkpoints are too large for git (P1_03 "Large files")
+checkpoints/
+*.pt
+*.pth
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Node (if you ever add a package.json)
+node_modules/
