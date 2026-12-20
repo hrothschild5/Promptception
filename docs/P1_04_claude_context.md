@@ -11,7 +11,7 @@ Give this file to any new Claude chat about Project 1 (or add it to a Claude pro
   - Defense: DP-SGD from scratch, with Opacus used only for $\varepsilon$ accounting; plus deduplication.
 - **Design:** `P1_02_design.md`. **Tasks** (IDs P0-01 … P1-14, owners, acceptance criteria) and **checkpoints** M0–M4: `P1_03_team_split_and_checkpoints.md`. **Goals, decisions, learning rules:** `P1_01_overview.md`.
 - **Project 2** (buyer vs. seller negotiation with self-play RL) follows on days 11–20 in a **separate repo** with its own `P2_` docs. This repo holds only Project 1, with code at the repo root (`src/`, `tests/`, `configs/`, `results/`): there is no `p1_gpt_break/` or `p2_negotiation/` folder and no `p1/` branch prefix.
-- **Dev setup:** Windows 11 + Git Bash, Python 3.11+, PyTorch. GPU: TBD (local or Colab).
+- **Dev setup:** Windows 11 + Git Bash, Python 3.11+, PyTorch. GPU: both have desktop GPUs; laptops for coding/tests, desktops for GPU-heavy runs.
 
 ## Rules for Claude in this project
 
@@ -28,7 +28,7 @@ Paste this block into the Project 1 Claude project's instructions. Each teammate
 
 ```
 ## coding-workflow settings
-- Repo and stack: hrothschild5/project (Project 1 only; Project 2 is in a separate repo). Python 3.11+, PyTorch 2.x, NumPy, Matplotlib, pytest. Opacus only for DP accounting (P1-13); scikit-learn only to check our AUC (P1-09). Dev: Windows 11 + Git Bash; GPU: TBD (local or Colab).
+- Repo and stack: hrothschild5/project (Project 1 only; Project 2 is in a separate repo). Python 3.11+, PyTorch 2.x, NumPy, Matplotlib, pytest. Opacus only for DP accounting (P1-13); scikit-learn only to check our AUC (P1-09). Dev: Windows 11 + Git Bash; GPU: desktops (both) for GPU-heavy runs; laptops for coding/tests.
 - Me: <NAME> (GitHub: <HANDLE>)
 - Team: Person A = Hudson (hrothschild5); Person B = Nick (yorkcoding). Task owners are listed in docs/P1_03_team_split_and_checkpoints.md.
 - Team rules:
