@@ -5,7 +5,7 @@
 - **Team:** two MEng CS students (Virginia Tech, Innovation Campus), with a focus on cybersecurity and AI. Person A = Hudson (GitHub `hrothschild5`), Person B = Nick (GitHub `yorkcoding`).
 - **Goal:** resume projects that teach the most and give the most hands-on experience.
 - **Main constraint:** build it ourselves. In the past we leaned on AI to write code; this time AI (Claude) is a tutor and reviewer only (see "Learning rules").
-- **Dev setup:** Windows 11 + Git Bash. GPU access: TBD (local GPU or Google Colab).
+- **Dev setup:** Windows 11 + Git Bash. GPU access: both have desktop GPUs. Code and test on laptops (CPU is fine); switch to a desktop for GPU-heavy runs (target/shadow training, DP-SGD retrains). Desktops need the CUDA build of torch from pytorch.org, not the default CPU wheel.
 
 ## Timeline
 
